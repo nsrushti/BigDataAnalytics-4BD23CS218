@@ -1,8 +1,8 @@
-[README-2.md](https://github.com/user-attachments/files/35853101/README-2.md)# Big Data Laboratory Projects — Modules M2 to M5
+# Big Data Analytics Laboratory Projects — Modules 1 to 5
 
-This repository contains the practical programs from four notebook modules. Each module is documented separately below, including its purpose, input data, processing steps, and outputs recorded in the uploaded notebooks.
+This repository contains practical programs from all five modules of the Big Data Analytics Laboratory. Each module is documented separately with its objectives, input data, processing steps, technologies, and recorded outputs.
 
-> **Notebook files:** `m2(1).ipynb`, `connect_M3_MongoDB_Programs_.ipynb`, `M4.ipynb`, and `M5.ipynb`.
+> **Notebook files:** `m2(1).ipynb`, `connect_M3_MongoDB_Programs_.ipynb`, `M4.ipynb`, and `M5.ipynb`. Module 1 contains two Python practical programs.
 >
 > The examples and results below are based on the uploaded notebooks. Some notebooks generate sample data inside the code instead of reading a separate dataset file.
 
@@ -10,6 +10,7 @@ This repository contains the practical programs from four notebook modules. Each
 
 ## Table of Contents
 
+- [Module 1 — Big Data Introduction and Data Classification](#module-1--big-data-introduction-and-data-classification)
 - [Module 2 — Hadoop HDFS and MapReduce](#module-2--hadoop-hdfs-and-mapreduce)
 - [Module 3 — MongoDB Programs](#module-3--mongodb-programs)
 - [Module 4 — Apache Spark SQL and Data Engineering](#module-4--apache-spark-sql-and-data-engineering)
@@ -17,6 +18,109 @@ This repository contains the practical programs from four notebook modules. Each
 - [Requirements and Execution](#requirements-and-execution)
 - [Suggested GitHub Repository Structure](#suggested-github-repository-structure)
 - [Important Notes](#important-notes)
+
+---
+
+# Module 1 — Big Data Introduction and Data Classification
+
+Module 1 contains two practical programs: classification of different e-commerce data formats and migration of college student records from MySQL to MongoDB.
+
+## Program 1: Online Shopping Website Data Analysis
+
+### Aim
+Classify customer details stored in CSV, product reviews stored in text files, and transaction records stored in JSON as structured, unstructured, and semi-structured data; compare their storage requirements; and identify which type is easiest to analyze.
+
+### Technologies
+- Python 3
+- Visual Studio Code
+- CSV, JSON and TXT file formats
+- Python standard libraries: `csv`, `json`, `os`, and `re`
+
+### Input data
+The program creates three sample files:
+- `customers.csv` — 6 customer records containing customer ID, name, email, city, age, and membership.
+- `reviews.txt` — 5 free-text product reviews.
+- `transactions.json` — 4 transaction records containing nested item and payment details; one record includes an optional coupon field.
+
+### Processing
+1. Create the CSV, TXT, and JSON sample files.
+2. Read customer records using `csv.DictReader` and calculate customer counts and average age by membership level.
+3. Read transaction records using `json.load`, count successful payments, calculate revenue from successful transactions, and identify transactions containing a coupon.
+4. Read product reviews, tokenize words using regular expressions, and estimate sentiment using positive and negative keyword lists.
+5. Measure each file's size using `os.path.getsize`.
+
+### Data classification
+| Dataset | File | Classification | Reason |
+|---|---|---|---|
+| Customer details | `customers.csv` | Structured | Fixed columns and consistent rows |
+| Transaction records | `transactions.json` | Semi-structured | Key-value pairs, nested objects, arrays, and optional fields |
+| Product reviews | `reviews.txt` | Unstructured | Free-form text without a fixed schema |
+
+### Reference output
+```text
+STRUCTURED DATA - CUSTOMERS
+Bronze count = 1 average age = 35.0
+Gold count = 3 average age = 27.0
+Silver count = 2 average age = 26.5
+
+SEMI-STRUCTURED DATA - TRANSACTIONS
+Total transactions: 4
+Successful transactions: 3
+Revenue from successful transactions: 10295
+Transactions with coupon: ['T5003']
+
+UNSTRUCTURED DATA - REVIEWS
+Review 1 : positive = 2 negative = 0 => Positive
+Review 2 : positive = 2 negative = 1 => Positive
+Review 3 : positive = 0 negative = 3 => Negative
+Review 4 : positive = 3 negative = 1 => Positive
+Review 5 : positive = 3 negative = 0 => Positive
+```
+
+Reference file sizes: `customers.csv` 389 bytes, `reviews.txt` 734 bytes, and `transactions.json` 1,186 bytes. Actual sizes can vary with file formatting and line endings. In this sample, CSV uses the least space per record and JSON uses the most. Structured data is easiest to analyze because its schema is fixed; JSON requires parsing, while text requires additional processing.
+
+## Program 2: College Student Database Migration
+
+### Aim
+Create a sample student dataset, store the same records in a MySQL relational database and a MongoDB document database, and compare data insertion and retrieval.
+
+### Technologies
+- MySQL / MySQL Workbench
+- MongoDB / MongoDB Shell (`mongosh`)
+- SQL and MongoDB query methods
+
+### Input data
+Six student records are used in both databases. Each record contains Student ID, Name, Department, Semester, Email, and CGPA.
+
+| Student ID | Name | Department | Semester | CGPA |
+|---:|---|---|---:|---:|
+| 1001 | Ananya Rao | CSE | 5 | 9.12 |
+| 1002 | Rahul Sharma | ECE | 3 | 8.45 |
+| 1003 | Meera Nair | CSE | 7 | 8.90 |
+| 1004 | Arjun Patel | ISE | 5 | 7.85 |
+| 1005 | Sneha Iyer | ECE | 5 | 8.20 |
+| 1006 | Kiran Reddy | ME | 7 | 7.60 |
+
+### MySQL operations
+- Create database `college_db` and table `student` with a primary key and unique email constraint.
+- Insert the six student records.
+- Retrieve all students, search by student ID, filter by department, and find students with CGPA greater than or equal to 8.50.
+- Sort students by CGPA, group and count students by department, update a student's semester, and demonstrate deletion.
+
+### MongoDB operations
+- Select database `college_db` and create collection `students`.
+- Create unique indexes on `student_id` and `email`.
+- Insert the same six student documents using `insertMany()`.
+- Retrieve and filter documents using `find()`, sort by CGPA, and group/count by department using `aggregate()`.
+- Update a student's semester using `updateOne()` and demonstrate deletion using `deleteOne()`.
+
+### Reference output
+- Students with CGPA at least 8.50: Ananya Rao (9.12) and Meera Nair (8.90).
+- Department counts: CSE — 2, ECE — 2, ISE — 1, ME — 1.
+- MySQL stores records in tables with rows and columns; MongoDB stores records as BSON documents in collections.
+
+### Result
+The same six student records were represented in both databases. The migration mapping is: MySQL table to MongoDB collection, row to document, and column to field. Data types, unique constraints, and important queries should be verified during migration.
 
 ---
 
@@ -324,8 +428,8 @@ The transaction attempts to assign the asset to `Student_101` and insert an audi
 
 ```text
 1. Asset record is ready.
-Transaction failed: Asset is not available for assignment.
-Check the error before retrying.
+2. Transaction committed successfully!
+3. Asset status updated and audit log inserted.
 
 Current asset record:
 {
@@ -344,7 +448,7 @@ Transaction log:
 }
 ```
 
-The notebook's recorded run shows the transaction failure message and the final asset/log records above. Transaction behavior can depend on the existing MongoDB data and Atlas deployment configuration.
+The latest successful run confirms that the asset update and audit-log insertion were committed together in the transaction.
 
 ---
 
@@ -705,12 +809,17 @@ The notebook code displays PageRank scores, TF-IDF vectors, matching documents, 
 
 ## General requirements
 - Python 3
-- Google Colab or a local Jupyter Notebook environment
+- Visual Studio Code / Python for Module 1 and Module 3; Jupyter Notebook or Google Colab for notebook-based modules
 - Internet connection for installing packages and connecting to MongoDB Atlas
 - MongoDB Atlas account and database access for Module 3
 - A configured Hadoop installation for real HDFS execution in Module 2; otherwise its notebook uses local simulation mode
 
 ## Python dependencies
+
+Module 1:
+```bash
+# Uses Python standard library; no additional packages required.
+```
 
 Module 2:
 ```bash
